@@ -1,0 +1,904 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Diagnóstico final — condução da sessão</title>
+<style>
+  :root{
+    --marinho:#15293D; --dourado:#C4A24C; --creme:#F5F1E7; --cinza:#5C6470;
+    --linha:#D9D3C4; --branco:#FFFFFF; --alerta:#8C2F1F; --verde:#2E6B4F;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{margin:0;background:var(--creme);color:var(--marinho);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:16px;line-height:1.55;}
+  .folha{max-width:920px;margin:0 auto;padding:32px 24px 90px;}
+
+  header{border-bottom:3px solid var(--dourado);padding-bottom:20px;margin-bottom:22px;}
+  .marca{font-weight:700;font-size:15px;letter-spacing:.06em;}
+  .descritor{font-style:italic;color:var(--dourado);font-size:13px;margin-top:2px;}
+  .sobretitulo{color:var(--dourado);font-weight:700;font-size:12px;
+    letter-spacing:.12em;text-transform:uppercase;margin-top:22px;}
+  h1{font-family:Georgia,"Times New Roman",serif;font-size:32px;line-height:1.15;
+    margin:6px 0 8px;font-weight:700;}
+  .abertura{font-size:15.5px;color:var(--cinza);margin:0 0 10px;max-width:72ch;}
+  .abertura b{color:var(--marinho);}
+  .meta{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:14px;font-size:13px;color:var(--cinza);}
+  .meta b{color:var(--marinho);}
+
+  section{margin-bottom:26px;}
+  h2{font-family:Georgia,"Times New Roman",serif;font-size:21px;margin:0 0 6px;
+    padding-bottom:6px;border-bottom:2px solid var(--dourado);
+    display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;}
+  h2 .n{color:var(--dourado);}
+  h2 .tempo{margin-left:auto;font-family:inherit;font-size:12px;font-weight:700;
+    letter-spacing:.08em;text-transform:uppercase;color:var(--branco);
+    background:var(--marinho);padding:3px 10px;border-radius:11px;}
+  .intro-secao{font-size:14px;color:var(--cinza);margin:0 0 14px;max-width:76ch;}
+
+  .q{background:var(--branco);border:1px solid var(--linha);padding:14px 16px;margin-bottom:12px;}
+  .q > .pergunta{font-size:15px;font-weight:600;margin:0 0 10px;display:flex;gap:8px;}
+  .q > .pergunta .num{color:var(--dourado);font-weight:700;flex:none;}
+  .dica{display:block;font-weight:400;color:var(--cinza);font-size:13px;margin-top:2px;}
+  .sub{font-size:13.5px;font-weight:600;margin:12px 0 6px;color:var(--marinho);}
+  .linha-campos{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:flex-end;}
+  .campo{flex:1 1 190px;min-width:140px;}
+  .campo > label{display:block;font-size:12.5px;font-weight:600;color:var(--cinza);margin-bottom:3px;}
+
+  input[type=text],input[type=number],input[type=date],input[type=time],textarea,select{
+    width:100%;font:inherit;font-size:15px;color:var(--marinho);background:var(--branco);
+    border:1px solid var(--linha);border-radius:3px;padding:8px 10px;}
+  input[type=number]{max-width:170px;}
+  input:focus,textarea:focus,select:focus{outline:none;border-color:var(--dourado);
+    box-shadow:0 0 0 2px rgba(196,162,76,.25);}
+  textarea{resize:vertical;min-height:58px;}
+  select{cursor:pointer;}
+
+  .opcoes{display:flex;flex-wrap:wrap;gap:8px 20px;}
+  .opcoes.duas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 20px;}
+  @media (max-width:640px){.opcoes.duas{grid-template-columns:1fr;}}
+  .opcoes label{display:flex;align-items:flex-start;gap:8px;font-size:14.5px;cursor:pointer;}
+  input[type=radio],input[type=checkbox]{accent-color:var(--dourado);width:18px;height:18px;
+    margin:1px 0 0;flex:none;cursor:pointer;}
+  .outro{display:flex;align-items:center;gap:8px;margin-top:8px;}
+  .outro input[type=text]{max-width:420px;}
+
+  .check{display:flex;align-items:flex-start;gap:10px;font-size:14.5px;cursor:pointer;
+    background:var(--branco);border:1px solid var(--linha);padding:9px 12px;margin-bottom:7px;}
+  .check:hover{border-color:var(--dourado);}
+  .check input:checked ~ span{color:var(--cinza);text-decoration:line-through;}
+
+  .rolagem{overflow-x:auto;}
+  table{border-collapse:collapse;width:100%;min-width:520px;font-size:14px;}
+  th{background:var(--marinho);color:#fff;text-align:left;font-size:11.5px;
+    letter-spacing:.04em;padding:8px 10px;font-weight:600;}
+  td{border:1px solid var(--linha);padding:0;background:var(--branco);vertical-align:top;}
+  td.rotulo{padding:9px 10px;font-weight:600;background:#FBF9F3;font-size:13.5px;}
+  td.centro{text-align:center;padding:8px 4px;}
+  td input,td textarea,td select{border:none;border-radius:0;background:transparent;font-size:14px;}
+  td input:focus,td textarea:focus,td select:focus{box-shadow:inset 0 0 0 2px rgba(196,162,76,.35);}
+  td textarea{min-height:44px;}
+  td.horas{padding:9px 10px;font-weight:700;text-align:right;background:#FBF9F3;
+    font-variant-numeric:tabular-nums;color:var(--marinho);}
+  tr.total td{background:var(--marinho);color:#fff;font-weight:700;padding:10px;}
+  tr.total td.horas{background:var(--marinho);color:var(--dourado);font-size:16px;}
+
+  .aviso{background:var(--branco);border-left:4px solid var(--dourado);
+    padding:14px 16px;margin:0 0 18px;font-size:14.5px;}
+  .aviso strong{display:block;color:var(--dourado);font-size:12px;
+    letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px;}
+  .aviso.risco{border-left-color:var(--alerta);background:#FBEDEA;}
+  .aviso.risco strong{color:var(--alerta);}
+  .aviso.bom{border-left-color:var(--verde);background:#EAF2ED;}
+  .aviso.bom strong{color:var(--verde);}
+  .fala{background:#FBF9F3;border:1px solid var(--linha);border-left:4px solid var(--marinho);
+    padding:14px 16px;margin:0 0 16px;font-size:15px;font-style:italic;}
+  .fala strong{display:block;font-style:normal;color:var(--marinho);font-size:12px;
+    letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;}
+
+  details{background:#FBF9F3;border:1px dashed var(--linha);padding:8px 12px;margin-top:10px;}
+  details summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--dourado);
+    letter-spacing:.04em;text-transform:uppercase;}
+  details p{margin:8px 0 2px;font-size:13.5px;color:var(--cinza);}
+
+  ol.curinga{margin:0;padding-left:22px;}
+  ol.curinga li{margin-bottom:6px;font-size:14.5px;}
+
+  .barra{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--marinho);color:#fff;
+    padding:10px 20px;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;}
+  button{font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;border-radius:3px;
+    padding:8px 14px;border:1px solid var(--dourado);background:var(--dourado);color:var(--marinho);}
+  button.secundario{background:transparent;color:#fff;border-color:rgba(255,255,255,.45);}
+  button:hover{opacity:.88;}
+  .relogio{font-variant-numeric:tabular-nums;font-weight:700;font-size:17px;min-width:62px;}
+  .agora{font-size:12.5px;color:#D9D3C4;} .agora b{color:var(--dourado);}
+  .salvo{font-size:12px;color:#B9C0C9;margin-left:auto;}
+  .contador{font-size:12.5px;color:#D9D3C4;} .contador b{color:var(--dourado);}
+
+  footer{margin-top:30px;padding-top:14px;border-top:1px solid var(--linha);
+    font-size:11.5px;letter-spacing:.05em;color:var(--cinza);text-align:center;text-transform:uppercase;}
+
+  @media print{
+    @page{size:A4;margin:13mm;}
+    body{background:#fff;font-size:10pt;}
+    .folha{max-width:none;padding:0;}
+    .barra,.nao-imprimir{display:none !important;}
+    .q,.aviso,.fala,tr{break-inside:avoid;}
+    h2{break-after:avoid;}
+    .q{border:none;border-bottom:1px solid #E2E2E2;padding:7px 0;}
+    input[type=text],input[type=number],input[type=date],input[type=time],textarea,select{
+      border:none;border-bottom:1px solid #BBB;border-radius:0;background:transparent;padding:2px 0;}
+    textarea{min-height:40px;}
+    td input,td textarea,td select{border-bottom:none;}
+    .check{border:none;padding:2px 0;}
+    details{border:none;background:transparent;padding:0;} details summary{display:none;}
+    th,tr.total td{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    input[type=radio],input[type=checkbox]{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  }
+</style>
+</head>
+<body>
+<div class="folha">
+<header>
+  <div class="marca">MAESTROS DO DIREITO</div>
+  <div class="descritor">orquestrando a IA</div>
+  <div class="sobretitulo">Mentoria · Diagnóstico · Sessão 5 — a última</div>
+  <h1>Escrituras, atas e fechamento</h1>
+  <p class="abertura">Formulário de <b>condução</b> — preencher durante o encontro. Esta sessão
+  <b>encerra as 8 horas de diagnóstico do contrato</b>. Depois dela não há outra: o que não for
+  levantado aqui, ou vem por escrito depois, ou entra na construção como suposição.</p>
+  <div class="meta">
+    <span><b>Serventia:</b> Cartório Bandeira — Canaã dos Carajás/PA</span>
+    <span><b>Duração:</b> 2 horas</span>
+    <span><b>Base:</b> Protesto (07/08) · RCPN e Gestão (01/09) · Notas/procurações (08/09)</span>
+  </div>
+</header>
+
+<div class="aviso nao-imprimir">
+  <strong>Como usar</strong>
+  Salva sozinho neste navegador — use o <b>Chrome</b>. O cronômetro embaixo mostra em que bloco você
+  deveria estar. Ao terminar: <b>Copiar resumo</b> gera o texto pronto para o grupo, e
+  <b>Salvar em PDF</b> arquiva. Não digite nome, CPF ou dado de usuário do cartório.
+</div>
+
+<div class="aviso risco nao-imprimir">
+  <strong>Não cabe tudo — e por isso a ordem dos blocos é esta</strong>
+  Ficaram pendentes <b>escrituras, procuração em causa própria, atas notariais, comunicações, a
+  remessa à central e todo o fechamento</b>. Em duas horas não dá para fazer tudo com profundidade.
+  A escolha feita aqui: <b>o fechamento (blocos 5, 6 e 7) é inegociável</b>, porque é o que não se
+  recupera depois — números, material e decisões. Se a conversa técnica esticar, <b>corte o bloco 4,
+  não o 5</b>. Escritura e ata ganham profundidade; os demais atos aproveitam o padrão da procuração,
+  que já conhecemos.
+</div>
+
+<div class="aviso bom nao-imprimir">
+  <strong>O que já sabemos e não precisa ser perguntado de novo</strong>
+  A estrutura da minuta se repete em todos os atos: <b>qualificação digitada, concordância ajustada à
+  mão e montagem por copiar-e-colar</b>. Em escrituras e atas, procure só <b>o que é diferente</b> —
+  matrícula e tributos na compra e venda, áudio na ata. Não refaça o mapeamento do fluxo do zero.
+</div>
+
+<form id="formulario">
+
+<!-- =========================================================== SEÇÃO 0 -->
+<section>
+  <h2><span class="n">0.</span> Registro do encontro</h2>
+
+  <div class="q">
+    <div class="linha-campos">
+      <div class="campo"><label>Data</label><input type="date" name="data" value="2026-09-18"></div>
+      <div class="campo"><label>Início</label><input type="time" name="inicio"></div>
+      <div class="campo"><label>Quem conduz</label><input type="text" name="conduz" value="Juliana"></div>
+      <div class="campo"><label>Quem registra</label><input type="text" name="registra" value="Laura"></div>
+    </div>
+    <p class="sub">Formato</p>
+    <div class="opcoes">
+      <label><input type="radio" name="formato" value="Presencial"><span>Presencial</span></label>
+      <label><input type="radio" name="formato" value="Remoto"><span>Remoto</span></label>
+      <label><input type="radio" name="formato" value="Híbrido"><span>Híbrido</span></label>
+    </div>
+    <div class="linha-campos" style="margin-top:12px">
+      <div class="campo" style="flex:1 1 100%"><label>Quem está na sala — precisam estar Kélcio, Janaína, Fabiana e Júnior; Ester para os números do caixa</label>
+        <input type="text" name="sala"></div>
+    </div>
+  </div>
+
+  <div class="q">
+    <p class="pergunta"><span class="num">›</span> As 5 respostas que não podem faltar
+      <span class="dica">Não há próxima sessão para recuperar. Se alguma estiver em branco à 1h30,
+      interrompa o que estiver acontecendo e feche essa resposta.</span></p>
+    <label class="check"><input type="checkbox" name="meta1" class="essencial"><span>O fluxo da <b>escritura de compra e venda</b>, do pedido à assinatura — e o que difere da procuração.</span></label>
+    <label class="check"><input type="checkbox" name="meta2" class="essencial"><span><b>Atas de áudio</b>: volume por mês, duração média e tempo de transcrição.</span></label>
+    <label class="check"><input type="checkbox" name="meta3" class="essencial"><span>Os <b>volumes mensais</b> das três atribuições e do atendimento.</span></label>
+    <label class="check"><input type="checkbox" name="meta4" class="essencial"><span>O material pendente <b>recebido ou com data e responsável</b>.</span></label>
+    <label class="check"><input type="checkbox" name="meta5" class="essencial"><span>A <b>ordem das entregas</b> acordada e as decisões de contrato e de dados.</span></label>
+  </div>
+
+  <div class="q">
+    <p class="pergunta"><span class="num">›</span> Roteiro do encontro</p>
+    <div class="rolagem">
+      <table>
+        <tr><th>Bloco</th><th style="width:14%">Tempo</th><th>Bloco</th><th style="width:14%">Tempo</th></tr>
+        <tr><td class="rotulo">1 · Abertura e o que chegou</td><td class="rotulo">10 min</td>
+            <td class="rotulo">5 · Os números <b>(inegociável)</b></td><td class="rotulo">20 min</td></tr>
+        <tr><td class="rotulo">2 · Escritura de compra e venda</td><td class="rotulo">25 min</td>
+            <td class="rotulo">6 · Pendências e verificações</td><td class="rotulo">15 min</td></tr>
+        <tr><td class="rotulo">3 · Atas notariais e transcrição</td><td class="rotulo">20 min</td>
+            <td class="rotulo">7 · Ordem das entregas e decisões</td><td class="rotulo">15 min</td></tr>
+        <tr><td class="rotulo">4 · Comunicações e remessa <span class="dica">cortável</span></td><td class="rotulo">15 min</td>
+            <td class="rotulo"></td><td class="rotulo"></td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================== SEÇÃO 1 -->
+<section>
+  <h2><span class="n">1.</span> Abertura e o que chegou <span class="tempo">10 min</span></h2>
+
+  <div class="fala">
+    <strong>Fala de abertura</strong>
+    “Hoje fechamos o diagnóstico. A ideia é ver escrituras e atas, que são o que falta de Notas, e
+    reservar a segunda metade para três coisas que só vocês podem nos dar: os números da rotina, o
+    material que combinamos e as decisões de como vamos trabalhar daqui para frente.”
+  </div>
+
+  <div class="q">
+    <p class="pergunta"><span class="num">›</span> O material combinado em 08/09 — chegou?
+      <span class="dica">Kélcio ficou de enviar no mesmo dia. <b>Até agora não chegou nada.</b> Abrir
+      por aqui, sem cobrança no tom: perguntar o que atrapalhou o envio costuma revelar o motivo real
+      — volume de trabalho, dúvida sobre o que queremos, ou receio de mandar dado de cliente.</span></p>
+    <div class="rolagem">
+      <table>
+        <tr><th style="width:52%">Item</th><th style="width:10%">Chegou</th><th style="width:18%">Quem</th><th>Até quando</th></tr>
+        <tr><td class="rotulo">Minutas de procuração — as antigas e as reescritas</td>
+            <td class="centro"><input type="checkbox" name="m1"></td><td><input type="text" name="m1_q" value="Kélcio / Júnior"></td><td><input type="text" name="m1_d"></td></tr>
+        <tr><td class="rotulo">Documento de observações gerais (os nove itens)</td>
+            <td class="centro"><input type="checkbox" name="m2"></td><td><input type="text" name="m2_q" value="Kélcio"></td><td><input type="text" name="m2_d"></td></tr>
+        <tr><td class="rotulo">Acesso ao site</td>
+            <td class="centro"><input type="checkbox" name="m3"></td><td><input type="text" name="m3_q" value="Júnior"></td><td><input type="text" name="m3_d"></td></tr>
+        <tr><td class="rotulo">Procurações mais feitas no último mês ou dois, por tipo</td>
+            <td class="centro"><input type="checkbox" name="m4"></td><td><input type="text" name="m4_q" value="Fabiana"></td><td><input type="text" name="m4_d"></td></tr>
+        <tr><td class="rotulo">Checklist de pendências preenchido <span class="dica">enviamos com o resumo</span></td>
+            <td class="centro"><input type="checkbox" name="m5"></td><td><input type="text" name="m5_q" value="Kélcio"></td><td><input type="text" name="m5_d"></td></tr>
+      </table>
+    </div>
+    <div class="linha-campos" style="margin-top:12px">
+      <div class="campo" style="flex:1 1 100%"><label>O que está atrapalhando o envio — e como a gente destrava isso hoje</label>
+        <input type="text" name="m_trava"></div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================== SEÇÃO 2 -->
+<section>
+  <h2><span class="n">2.</span> Escritura de compra e venda, na tela <span class="tempo">25 min</span></h2>
+  <p class="intro-secao">O ato mais volumoso e o que tem mais exigências em volta. <b>Procure o que é
+    diferente da procuração</b> — matrícula, tributos, pagamento e comunicações. A
+    <b>procuração em causa própria</b> entra aqui como variação, porque tem quase os mesmos
+    requisitos.</p>
+
+  <div class="q">
+    <p class="pergunta"><span class="num">›</span> O que muda em relação à procuração</p>
+    <div class="rolagem">
+      <table>
+        <tr><th style="width:50%">Pergunta</th><th>Resposta</th></tr>
+        <tr><td class="rotulo">Quais documentos a mais são exigidos <span class="dica">matrícula atualizada, certidões, ITBI, quitações</span></td><td><input type="text" name="ec_docs"></td></tr>
+        <tr><td class="rotulo">A <b>matrícula</b> precisa ser atualizada — qual o prazo aceito?</td><td><input type="text" name="ec_matricula"></td></tr>
+        <tr><td class="rotulo">De onde vêm os dados do imóvel, e quanto tempo leva qualificá-lo</td><td><input type="text" name="ec_imovel"></td></tr>
+        <tr><td class="rotulo">Quais <b>certidões</b> vocês exigem das partes, e quem as obtém</td><td><input type="text" name="ec_certidoes"></td></tr>
+        <tr><td class="rotulo">Tributos: quem calcula o ITBI, e o que trava quando a prefeitura demora</td><td><input type="text" name="ec_itbi"></td></tr>
+        <tr><td class="rotulo">Forma de pagamento no ato — o que precisa constar</td><td><input type="text" name="ec_pagto"></td></tr>
+        <tr><td class="rotulo"><b>Quanto tempo leva</b> uma escritura de compra e venda, do início ao fim</td><td><input type="text" name="ec_tempo"></td></tr>
+        <tr><td class="rotulo">Quantas vezes o cliente volta antes de conseguir assinar</td><td><input type="text" name="ec_volta"></td></tr>
+        <tr><td class="rotulo">Onde mais aparece erro, e o que costuma voltar do registro de imóveis</td><td><input type="text" name="ec_erro"></td></tr>
+        <tr><td class="rotulo">Quantos modelos de escritura existem, e onde ficam</td><td><input type="text" name="ec_modelos"></td></tr>
+        <tr><td class="rotulo">Inventário, doação e permuta: o que muda em cada um</td><td><input type="text" name="ec_outras"></td></tr>
+        <tr><td class="rotulo"><b>Procuração em causa própria</b>: confirma que trava sem a qualificação do cônjuge? O que mais é obrigatório?</td><td><input type="text" name="ec_causa"></td></tr>
+      </table>
+    </div>
+    <div class="aviso" style="margin:14px 0 0">
+      <strong>O que estamos procurando aqui</strong>
+      Se a escritura for <b>a procuração com mais campos e mais documentos</b>, ela entra no mesmo
+      formulário e no mesmo gerador — sem projeto novo. Se tiver um fluxo próprio de <b>conferência
+      documental</b> (certidões, tributos, prazos de validade), aí sim há uma segunda entrega possível:
+      um checklist vivo que acompanha o processo até a assinatura. <b>Descobrir qual dos dois é o
+      objetivo do bloco.</b>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================== SEÇÃO 3 -->
+<section>
+  <h2><span class="n">3.</span> Atas notariais e transcrição <span class="tempo">20 min</span></h2>
+  <p class="intro-secao">Ficou de fora em 08/09 e é <b>o maior ganho potencial que ainda não medimos</b>.
+    O formulário inicial citou transcrição de diálogos e áudios longos de celular.</p>
+
+  <div class="q">
+    <div class="rolagem">
+      <table>
+        <tr><th style="width:50%">Pergunta</th><th>Resposta</th></tr>
+        <tr><td class="rotulo"><b>Quantas atas de áudio por mês</b></td><td><input type="text" name="at_vol"></td></tr>
+        <tr><td class="rotulo"><b>Duração média</b> do áudio ou do conjunto</td><td><input type="text" name="at_dur"></td></tr>
+        <tr><td class="rotulo">Quem escuta e transcreve hoje</td><td><input type="text" name="at_quem"></td></tr>
+        <tr><td class="rotulo"><b>Quanto tempo leva</b> transcrever uma</td><td><input type="text" name="at_tempo"></td></tr>
+        <tr><td class="rotulo">A transcrição é literal? Há norma sobre isso?</td><td><input type="text" name="at_literal"></td></tr>
+        <tr><td class="rotulo">Como identificam quem fala, e se registram horário</td><td><input type="text" name="at_quemfala"></td></tr>
+        <tr><td class="rotulo">Entram vídeo e print de conversa? Como são descritos?</td><td><input type="text" name="at_tipos"></td></tr>
+        <tr><td class="rotulo">Depois da transcrição, quanto tempo se gasta <b>organizando o texto</b></td><td><input type="text" name="at_org"></td></tr>
+        <tr><td class="rotulo">Já recusaram uma ata por causa do volume de material?</td><td><input type="text" name="at_recusa"></td></tr>
+        <tr><td class="rotulo">Outros tipos de ata que aparecem <span class="dica">constatação em site, adjudicação, existência</span></td><td><input type="text" name="at_outras"></td></tr>
+      </table>
+    </div>
+    <div class="aviso risco" style="margin:14px 0 0">
+      <strong>Dizer em voz alta antes de qualquer entusiasmo</strong>
+      O caminho é <b>áudio → transcrição → separação por interlocutor → marcação de tempo →
+      organização → revisão humana → lavratura</b>, e a saída da ferramenta é <b>rascunho</b>: a fé
+      pública é do tabelião e a conferência do áudio continua sendo dele. E <b>áudio de terceiro é
+      dado pessoal</b> — onde fica, por quanto tempo e quem acessa precisa ser definido antes do
+      piloto, não depois.
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================== SEÇÃO 4 -->
+<section>
+  <h2><span class="n">4.</span> Comunicações obrigatórias e a remessa <span class="tempo">15 min · cortável</span></h2>
+  <p class="intro-secao">Fabiana e Júnior ficaram de mostrar uma remessa ao vivo. <b>Se o tempo
+    apertar, este é o bloco que sai</b> — dá para levantar por escrito depois.</p>
+
+  <div class="q">
+    <div class="rolagem">
+      <table style="min-width:720px">
+        <tr><th style="width:22%">Comunicação</th><th style="width:22%">Em que ato</th><th style="width:12%">Prazo</th><th>Como sabem que saiu · que erro aparece</th></tr>
+        <tr><td class="rotulo">DOI</td><td><input type="text" name="c1_ato"></td><td><input type="text" name="c1_p"></td><td><input type="text" name="c1_e"></td></tr>
+        <tr><td class="rotulo">Siscoaf / COAF</td><td><input type="text" name="c2_ato"></td><td><input type="text" name="c2_p"></td><td><input type="text" name="c2_e"></td></tr>
+        <tr><td class="rotulo">Central de escrituras e procurações <span class="dica">confirmar o nome com eles</span></td><td><input type="text" name="c3_ato"></td><td><input type="text" name="c3_p" value="quinzenal"></td><td><input type="text" name="c3_e"></td></tr>
+        <tr><td class="rotulo">ITBI / prefeitura</td><td><input type="text" name="c4_ato"></td><td><input type="text" name="c4_p"></td><td><input type="text" name="c4_e"></td></tr>
+        <tr><td class="rotulo">Registro de imóveis</td><td><input type="text" name="c5_ato"></td><td><input type="text" name="c5_p"></td><td><input type="text" name="c5_e"></td></tr>
+      </table>
+    </div>
+    <div class="linha-campos" style="margin-top:12px">
+      <div class="campo"><label>No substabelecimento, o erro do CNS ainda acontece? Com que frequência?</label><input type="text" name="c_cns"></div>
+      <div class="campo"><label>Quanto tempo por quinzena se gasta nessa remessa e nas correções</label><input type="text" name="c_tempo"></div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================== SEÇÃO 5 -->
+<section>
+  <h2><span class="n">5.</span> Os números — o bloco inegociável <span class="tempo">20 min</span></h2>
+  <p class="intro-secao">Quatro sessões, tempo por tarefa em todas, <b>volume mensal em nenhuma</b>.
+    Sem isso não há linha de base e não se demonstra ganho em janeiro. <b>Peça a tela do sistema
+    aberta</b> — o Extradigital fornece quantidade de atos por relatório. Onde não houver relatório,
+    estimativa resolve; o que não resolve é sair daqui sem número.</p>
+
+  <div class="q">
+    <p class="pergunta"><span class="num">›</span> Volume por mês
+      <span class="dica">A última coluna evita discussão depois: registre se o número veio do sistema
+      ou de memória.</span></p>
+    <div class="rolagem">
+      <table style="min-width:700px">
+        <tr><th style="width:16%">Área</th><th style="width:34%">Ato</th><th style="width:16%">Por mês</th><th>De onde veio</th></tr>
+        <tr><td class="rotulo">Notas</td><td class="rotulo">Procurações</td><td><input type="text" name="v1"></td><td><input type="text" name="v1_f"></td></tr>
+        <tr><td class="rotulo">Notas</td><td class="rotulo">Escrituras de compra e venda</td><td><input type="text" name="v2"></td><td><input type="text" name="v2_f"></td></tr>
+        <tr><td class="rotulo">Notas</td><td class="rotulo">Demais escrituras (inventário, doação, permuta, divórcio)</td><td><input type="text" name="v3"></td><td><input type="text" name="v3_f"></td></tr>
+        <tr><td class="rotulo">Notas</td><td class="rotulo">Atas notariais — e quantas com áudio</td><td><input type="text" name="v4"></td><td><input type="text" name="v4_f"></td></tr>
+        <tr><td class="rotulo">Notas</td><td class="rotulo">Reconhecimentos de firma e autenticações</td><td><input type="text" name="v5"></td><td><input type="text" name="v5_f"></td></tr>
+        <tr><td class="rotulo">RCPN</td><td class="rotulo">Nascimentos · óbitos</td><td><input type="text" name="v6"></td><td><input type="text" name="v6_f"></td></tr>
+        <tr><td class="rotulo">RCPN</td><td class="rotulo">Habilitações de casamento</td><td><input type="text" name="v7"></td><td><input type="text" name="v7_f"></td></tr>
+        <tr><td class="rotulo">RCPN</td><td class="rotulo">Certidões emitidas</td><td><input type="text" name="v8"></td><td><input type="text" name="v8_f"></td></tr>
+        <tr><td class="rotulo">RCPN</td><td class="rotulo">Registros que precisam de correção no SIRC</td><td><input type="text" name="v9"></td><td><input type="text" name="v9_f"></td></tr>
+        <tr><td class="rotulo">Protesto</td><td class="rotulo">Orçamentos feitos · média de títulos por orçamento</td><td><input type="text" name="v10"></td><td><input type="text" name="v10_f"></td></tr>
+        <tr><td class="rotulo">Protesto</td><td class="rotulo">Títulos apontados · intimações</td><td><input type="text" name="v11"></td><td><input type="text" name="v11_f"></td></tr>
+        <tr><td class="rotulo">Atendimento</td><td class="rotulo">Senhas por dia no balcão</td><td><input type="text" name="v12"></td><td><input type="text" name="v12_f"></td></tr>
+        <tr><td class="rotulo">Atendimento</td><td class="rotulo">Mensagens de WhatsApp por dia <span class="dica">somando os cinco números</span></td><td><input type="text" name="v13"></td><td><input type="text" name="v13_f"></td></tr>
+        <tr><td class="rotulo">Todos</td><td class="rotulo">Atos refeitos por erro de dado <span class="dica">ratificações</span></td><td><input type="text" name="v14"></td><td><input type="text" name="v14_f"></td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="q">
+    <p class="pergunta"><span class="num">›</span> Fechando a conta dos atos de Notas
+      <span class="dica">Só o que ainda não medimos. As horas se calculam sozinhas.</span></p>
+    <div class="rolagem">
+      <table style="min-width:680px">
+        <tr><th style="width:38%">Atividade</th><th style="width:15%">Vezes por mês</th>
+            <th style="width:15%">Minutos cada</th><th style="width:14%">Horas/mês</th><th>Quem faz</th></tr>
+        <tr class="bc"><td class="rotulo">Escritura de compra e venda</td>
+            <td><input type="number" min="0" step="1" name="b1_v" data-bc="vezes"></td>
+            <td><input type="number" min="0" step="1" name="b1_m" data-bc="min"></td>
+            <td class="horas" data-bc="h">—</td><td><input type="text" name="b1_f"></td></tr>
+        <tr class="bc"><td class="rotulo">Demais escrituras</td>
+            <td><input type="number" min="0" step="1" name="b2_v" data-bc="vezes"></td>
+            <td><input type="number" min="0" step="1" name="b2_m" data-bc="min"></td>
+            <td class="horas" data-bc="h">—</td><td><input type="text" name="b2_f"></td></tr>
+        <tr class="bc"><td class="rotulo">Ata notarial com transcrição de áudio</td>
+            <td><input type="number" min="0" step="1" name="b3_v" data-bc="vezes"></td>
+            <td><input type="number" min="0" step="1" name="b3_m" data-bc="min"></td>
+            <td class="horas" data-bc="h">—</td><td><input type="text" name="b3_f"></td></tr>
+        <tr class="bc"><td class="rotulo">Procuração <span class="dica">35–40 min, já medido</span></td>
+            <td><input type="number" min="0" step="1" name="b4_v" data-bc="vezes"></td>
+            <td><input type="number" min="0" step="1" name="b4_m" data-bc="min" value="38"></td>
+            <td class="horas" data-bc="h">—</td><td><input type="text" name="b4_f"></td></tr>
+        <tr class="bc"><td class="rotulo">Comunicações e remessa quinzenal</td>
+            <td><input type="number" min="0" step="1" name="b5_v" data-bc="vezes"></td>
+            <td><input type="number" min="0" step="1" name="b5_m" data-bc="min"></td>
+            <td class="horas" data-bc="h">—</td><td><input type="text" name="b5_f"></td></tr>
+        <tr class="bc"><td class="rotulo">Revisão e correção antes da assinatura</td>
+            <td><input type="number" min="0" step="1" name="b6_v" data-bc="vezes"></td>
+            <td><input type="number" min="0" step="1" name="b6_m" data-bc="min"></td>
+            <td class="horas" data-bc="h">—</td><td><input type="text" name="b6_f"></td></tr>
+        <tr class="total"><td colspan="3">Total de horas por mês — Notas</td>
+            <td class="horas" id="bc-total">—</td><td></td></tr>
+      </table>
+    </div>
+    <p class="dica" style="margin-top:8px">Ao ouvir “depende”, pergunte pelo caso mais comum. É este
+    número que vira a meta do piloto e a prova do ganho em janeiro.</p>
+  </div>
+</section>
+
+<!-- =========================================================== SEÇÃO 6 -->
+<section>
+  <h2><span class="n">6.</span> Pendências e verificações técnicas <span class="tempo">15 min</span></h2>
+
+  <div class="q">
+    <p class="pergunta"><span class="num">›</span> As três respostas que mudam o desenho
+      <span class="dica">Se não houver resposta hoje, saia com <b>quem</b> pergunta, <b>a quem</b> e
+      <b>até quando</b> — sem isso elas nunca chegam.</span></p>
+    <div class="rolagem">
+      <table style="min-width:720px">
+        <tr><th style="width:30%">Pergunta</th><th style="width:34%">Resposta</th><th>Próximo passo · quem · quando</th></tr>
+        <tr><td class="rotulo"><b>Extradigital tem API ou integração?</b> Quem falou com o fornecedor?</td><td><input type="text" name="t1_r"></td><td><input type="text" name="t1_p"></td></tr>
+        <tr><td class="rotulo">O sistema <b>importa</b> dados estruturados, ou só exporta?</td><td><input type="text" name="t2_r"></td><td><input type="text" name="t2_p"></td></tr>
+        <tr><td class="rotulo"><b>e-Notariado</b> permite extrair dados para o sistema?</td><td><input type="text" name="t3_r"></td><td><input type="text" name="t3_p"></td></tr>
+        <tr><td class="rotulo"><b>Quadro societário</b> — Receita ou junta comercial: dá para consultar por CNPJ?</td><td><input type="text" name="t4_r"></td><td><input type="text" name="t4_p"></td></tr>
+        <tr><td class="rotulo">Por que os dados não chegam completos ao <b>SIRC</b></td><td><input type="text" name="t5_r"></td><td><input type="text" name="t5_p"></td></tr>
+        <tr><td class="rotulo"><b>Site</b>: tem agendamento? E agenda de casamentos?</td><td><input type="text" name="t6_r"></td><td><input type="text" name="t6_p"></td></tr>
+        <tr><td class="rotulo"><b>QR Code PIX</b> com valor preenchido — o banco foi consultado?</td><td><input type="text" name="t7_r"></td><td><input type="text" name="t7_p"></td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="q">
+    <p class="pergunta"><span class="num">›</span> O que ainda falta chegar — fechar com data
+      <span class="dica">Percorrer o checklist que enviamos. O que não tiver data hoje, assumimos que
+      não vem — e a construção segue sem.</span></p>
+    <div class="rolagem">
+      <table>
+        <tr><th style="width:56%">Item</th><th style="width:22%">Quem</th><th>Até quando</th></tr>
+        <tr><td><input type="text" name="f1" value="Minutas e as nove observações"></td><td><input type="text" name="f1_q"></td><td><input type="text" name="f1_d"></td></tr>
+        <tr><td><input type="text" name="f2" value="Procurações reais anonimizadas (20 a 30)"></td><td><input type="text" name="f2_q"></td><td><input type="text" name="f2_d"></td></tr>
+        <tr><td><input type="text" name="f3" value="Checklists de documentos de todos os serviços"></td><td><input type="text" name="f3_q"></td><td><input type="text" name="f3_d"></td></tr>
+        <tr><td><input type="text" name="f4" value="Mensagens padrão do WhatsApp"></td><td><input type="text" name="f4_q"></td><td><input type="text" name="f4_d"></td></tr>
+        <tr><td><input type="text" name="f5" value="Print da tela do SIRC"></td><td><input type="text" name="f5_q"></td><td><input type="text" name="f5_d"></td></tr>
+        <tr><td><input type="text" name="f6" value="Tabela de emolumentos"></td><td><input type="text" name="f6_q"></td><td><input type="text" name="f6_d"></td></tr>
+        <tr><td><input type="text" name="f7"></td><td><input type="text" name="f7_q"></td><td><input type="text" name="f7_d"></td></tr>
+        <tr><td><input type="text" name="f8"></td><td><input type="text" name="f8_q"></td><td><input type="text" name="f8_d"></td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================== SEÇÃO 7 -->
+<section>
+  <h2><span class="n">7.</span> Ordem das entregas e decisões <span class="tempo">15 min</span></h2>
+  <p class="intro-secao">O bloco que abre a fase de construção. <b>Eles priorizam; nós explicamos
+    custo e risco.</b> A hipótese que levamos está no rodapé — só mostrar depois que eles falarem.</p>
+
+  <div class="q">
+    <p class="pergunta"><span class="num">›</span> Priorização com o cartório
+      <span class="dica">“Áreas” é quantas frentes a entrega atende — é o argumento mais forte a favor
+      das transversais.</span></p>
+    <div class="rolagem">
+      <table style="min-width:720px">
+        <tr><th style="width:36%">Entrega</th><th style="width:9%">Áreas</th><th style="width:12%">Impacto</th>
+            <th style="width:12%">Facilidade</th><th style="width:10%">Risco</th><th>Ordem</th></tr>
+        <tr><td class="rotulo">Formulário digital de qualificação + leitura do documento</td><td class="rotulo">3</td>
+            <td><input type="text" name="p1_i"></td><td><input type="text" name="p1_f"></td><td><input type="text" name="p1_r"></td><td><input type="text" name="p1_o"></td></tr>
+        <tr><td class="rotulo">Gerador de minuta de procuração <span class="dica">os 9 pedidos</span></td><td class="rotulo">1</td>
+            <td><input type="text" name="p2_i"></td><td><input type="text" name="p2_f"></td><td><input type="text" name="p2_r"></td><td><input type="text" name="p2_o"></td></tr>
+        <tr><td class="rotulo">Triagem do WhatsApp: setor → serviço → checklist</td><td class="rotulo">3</td>
+            <td><input type="text" name="p3_i"></td><td><input type="text" name="p3_f"></td><td><input type="text" name="p3_r"></td><td><input type="text" name="p3_o"></td></tr>
+        <tr><td class="rotulo">Transcrição assistida de atas</td><td class="rotulo">1</td>
+            <td><input type="text" name="p4_i"></td><td><input type="text" name="p4_f"></td><td><input type="text" name="p4_r"></td><td><input type="text" name="p4_o"></td></tr>
+        <tr><td class="rotulo">Gerador de orçamento do Protesto</td><td class="rotulo">1</td>
+            <td><input type="text" name="p5_i"></td><td><input type="text" name="p5_f"></td><td><input type="text" name="p5_r"></td><td><input type="text" name="p5_o"></td></tr>
+        <tr><td class="rotulo">Correção da comunicação ao SIRC</td><td class="rotulo">1</td>
+            <td><input type="text" name="p6_i"></td><td><input type="text" name="p6_f"></td><td><input type="text" name="p6_r"></td><td><input type="text" name="p6_o"></td></tr>
+        <tr><td class="rotulo">Checklists e base de conhecimento</td><td class="rotulo">3</td>
+            <td><input type="text" name="p7_i"></td><td><input type="text" name="p7_f"></td><td><input type="text" name="p7_r"></td><td><input type="text" name="p7_o"></td></tr>
+        <tr><td class="rotulo">Divulgação do autoatendimento</td><td class="rotulo">2</td>
+            <td><input type="text" name="p8_i"></td><td><input type="text" name="p8_f"></td><td><input type="text" name="p8_r"></td><td><input type="text" name="p8_o"></td></tr>
+        <tr><td class="rotulo">Controle de insumos com alerta</td><td class="rotulo">3</td>
+            <td><input type="text" name="p9_i"></td><td><input type="text" name="p9_f"></td><td><input type="text" name="p9_r"></td><td><input type="text" name="p9_o"></td></tr>
+        <tr><td><input type="text" name="p10_nome" placeholder="Surgiu na reunião…"></td><td><input type="text" name="p10_a"></td>
+            <td><input type="text" name="p10_i"></td><td><input type="text" name="p10_f"></td><td><input type="text" name="p10_r"></td><td><input type="text" name="p10_o"></td></tr>
+      </table>
+    </div>
+    <details>
+      <summary>Nossa hipótese de ordem — só mostrar depois que eles falarem</summary>
+      <p><b>Já (dias):</b> divulgação do autoatendimento e organização dos checklists que já existem.
+      <b>Encontros 1 e 2:</b> formulário de qualificação, piloto em procuração. <b>3 e 4:</b> gerador
+      de minuta + estender o formulário ao RCPN e ao balcão. <b>5 e 6:</b> triagem do WhatsApp,
+      alerta de comunicações e insumos. <b>Em paralelo:</b> investigar API, SIRC e quadro societário —
+      dependem de terceiros e não podem entrar no caminho crítico. <b>Depois:</b> orçamento do
+      Protesto, painel e tradução.</p>
+    </details>
+  </div>
+
+  <div class="q">
+    <p class="pergunta"><span class="num">›</span> Decisões a registrar hoje</p>
+    <label class="check"><input type="checkbox" name="d1"><span><b>A primeira entrega</b> e o que será construído até o primeiro encontro.</span></label>
+    <label class="check"><input type="checkbox" name="d2"><span>Uso do <b>encontro livre</b> para uma entrega transversal (cláusula 2.3.1).</span></label>
+    <label class="check"><input type="checkbox" name="d3"><span><b>Ponto único de interlocução</b> no cartório — e quem substitui.</span></label>
+    <label class="check"><input type="checkbox" name="d4"><span><b>Datas dos encontros</b> de construção e quem participa de cada um.</span></label>
+    <label class="check"><input type="checkbox" name="d5"><span>Quem <b>testa</b> cada entrega entre um encontro e outro.</span></label>
+    <label class="check"><input type="checkbox" name="d6"><span><b>Tratamento de dados:</b> onde ficam os documentos que o cidadão enviar, por quanto tempo, quem acessa, e o que pode passar por ferramenta de terceiro.</span></label>
+    <div class="linha-campos" style="margin-top:12px">
+      <div class="campo"><label>Primeira entrega acordada</label><input type="text" name="d_entrega"></div>
+      <div class="campo"><label>Data do primeiro encontro de construção</label><input type="text" name="d_data"></div>
+      <div class="campo" style="flex:1 1 100%"><label>Ponto único de interlocução · quem testa</label><input type="text" name="d_pessoas"></div>
+    </div>
+  </div>
+
+  <div class="fala">
+    <strong>Como encerrar o diagnóstico</strong>
+    “Com esta reunião fechamos as 8 horas de diagnóstico do contrato. O que vem agora muda de
+    natureza: a gente sai de perguntar e passa a construir — e vocês passam a testar, entre um
+    encontro e outro. Vamos consolidar tudo e voltar com a proposta de ordem das entregas.”
+  </div>
+</section>
+
+<!-- =========================================================== curingas -->
+<section class="nao-imprimir">
+  <h2><span class="n">·</span> Se sobrar tempo — e o que não fazer</h2>
+  <div class="q">
+    <ol class="curinga">
+      <li>De tudo que conversamos nas cinco sessões, o que vocês acham que a gente <b>não</b> entendeu?</li>
+      <li>O que a Corregedoria mais cobra de vocês?</li>
+      <li>Quantas contratações estão previstas, e quanto tempo leva alguém novo produzir sozinho?</li>
+      <li>Que serviço vocês não oferecem hoje e gostariam de oferecer?</li>
+      <li>O que vocês esperam poder mostrar ao tribunal daqui a seis meses?</li>
+    </ol>
+  </div>
+  <div class="aviso risco">
+    <strong>O que não fazer nesta sessão</strong>
+    Não reabrir diagnóstico de setor já fechado. Não prometer entrega que dependa de resposta de
+    fornecedor. Não sair sem os números do bloco 5 — é a única coisa que não conseguimos levantar
+    sozinhos depois. E não deixar as decisões do bloco 7 para o e-mail: é a última vez que todos
+    estão na mesma sala antes da construção.
+  </div>
+</section>
+
+<!-- =========================================================== síntese -->
+<section>
+  <h2><span class="n">8.</span> Síntese final para o Rodrigo</h2>
+  <p class="intro-secao">Preencher no mesmo dia. É o que fecha o diagnóstico e abre a construção —
+    entra direto na atualização da síntese consolidada.</p>
+  <div class="q">
+    <div class="rolagem">
+      <table>
+        <tr><th style="width:34%">Item</th><th>Registro</th></tr>
+        <tr><td class="rotulo">Escritura: o que difere da procuração — e se cabe no mesmo gerador</td><td><textarea name="s_escritura"></textarea></td></tr>
+        <tr><td class="rotulo">Atas de áudio: volume, duração e tempo</td><td><textarea name="s_atas"></textarea></td></tr>
+        <tr><td class="rotulo"><b>Business case consolidado</b> — horas/mês por área</td><td><textarea name="s_bc"></textarea></td></tr>
+        <tr><td class="rotulo">Volumes obtidos · volumes que continuam faltando</td><td><textarea name="s_vol"></textarea></td></tr>
+        <tr><td class="rotulo">A ordem das entregas <b>acordada com o cliente</b></td><td><textarea name="s_ordem"></textarea></td></tr>
+        <tr><td class="rotulo">Primeira entrega e o que precisa estar pronto para ela</td><td><textarea name="s_primeira"></textarea></td></tr>
+        <tr><td class="rotulo">Respostas técnicas obtidas · as que continuam abertas</td><td><textarea name="s_tec"></textarea></td></tr>
+        <tr><td class="rotulo">Material recebido · material que assumimos que não vem</td><td><textarea name="s_mat"></textarea></td></tr>
+        <tr><td class="rotulo">Decisões de tratamento de dados</td><td><textarea name="s_lgpd"></textarea></td></tr>
+        <tr><td class="rotulo">Riscos do programa — o que pode travar a construção</td><td><textarea name="s_riscos"></textarea></td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+</form>
+
+<footer>
+  Maestros do Direito · orquestrando a IA &nbsp;|&nbsp; Tecnologia que transforma. Pessoas que entregam.
+</footer>
+
+</div>
+
+<div class="barra nao-imprimir">
+  <button type="button" id="btn-crono">▶ Iniciar</button>
+  <span class="relogio" id="relogio">00:00</span>
+  <span class="agora" id="agora">bloco previsto: <b>—</b></span>
+  <span class="contador" id="contador">essenciais: <b>0/5</b></span>
+  <button type="button" class="secundario" id="btn-copiar">Copiar resumo</button>
+  <button type="button" class="secundario" id="btn-pdf">Salvar em PDF</button>
+  <button type="button" class="secundario" id="btn-limpar">Limpar</button>
+  <span class="salvo" id="status">Salva sozinho neste navegador.</span>
+</div>
+
+<script>
+(function(){
+  var CHAVE  = "md-final-conducao-v1";
+  var CRONO  = "md-final-crono-v1";
+  var form   = document.getElementById("formulario");
+  var status = document.getElementById("status");
+  var campos = form.querySelectorAll("input, textarea, select");
+
+  /* valores que já vêm preenchidos e não devem sumir no "Limpar" */
+  var PREENCHIDOS = ["data","inicio","conduz","registra","m1_q","m2_q","m3_q","m4_q","m5_q","b4_m","c3_p","f1","f2","f3","f4","f5","f6"];
+
+  /* ---------------------------------------------------------------- salvar */
+  function ler(){
+    try { return JSON.parse(localStorage.getItem(CHAVE) || "{}"); }
+    catch(e){ return {}; }
+  }
+
+  var dados = ler();
+  campos.forEach(function(c){
+    if(!c.name) return;
+    if(c.type === "checkbox"){ if(dados[c.name] === true) c.checked = true; }
+    else if(c.type === "radio"){ if(dados[c.name] === c.value) c.checked = true; }
+    else if(typeof dados[c.name] === "string" && dados[c.name] !== ""){ c.value = dados[c.name]; }
+  });
+
+  var timer;
+  function salvar(){
+    var pacote = {};
+    campos.forEach(function(c){
+      if(!c.name) return;
+      if(c.type === "checkbox"){ pacote[c.name] = c.checked; }
+      else if(c.type === "radio"){ if(c.checked) pacote[c.name] = c.value; }
+      else { pacote[c.name] = c.value; }
+    });
+    try {
+      localStorage.setItem(CHAVE, JSON.stringify(pacote));
+      status.textContent = "Salvo às " +
+        new Date().toLocaleTimeString("pt-BR", {hour:"2-digit", minute:"2-digit"});
+    } catch(e){
+      status.textContent = "NÃO está salvando — copie o resumo antes de fechar.";
+    }
+  }
+
+  form.addEventListener("input",  function(){ clearTimeout(timer); timer = setTimeout(salvar, 400); calcular(); });
+  form.addEventListener("change", function(){ clearTimeout(timer); timer = setTimeout(salvar, 150); contarEssenciais(); });
+
+  try { localStorage.setItem(CHAVE + "-teste", "1"); localStorage.removeItem(CHAVE + "-teste"); }
+  catch(e){
+    status.textContent = "Este navegador não salva — use o Chrome ou copie o resumo ao final.";
+    status.style.color = "#F0C7B8";
+  }
+
+  /* ------------------------------------------------------------ essenciais */
+  var essenciais = form.querySelectorAll(".essencial");
+  var contador = document.getElementById("contador");
+  function contarEssenciais(){
+    var n = 0;
+    essenciais.forEach(function(c){ if(c.checked) n++; });
+    contador.innerHTML = "essenciais: <b>" + n + "/5</b>";
+  }
+  contarEssenciais();
+
+  /* ------------------------------------------------ calculadora do business case */
+  var linhasBC = form.querySelectorAll("tr.bc");
+  var totalBC  = document.getElementById("bc-total");
+  function calcular(){
+    var total = 0;
+    linhasBC.forEach(function(tr){
+      var v = parseFloat((tr.querySelector('[data-bc="vezes"]') || {}).value);
+      var m = parseFloat((tr.querySelector('[data-bc="min"]') || {}).value);
+      var cel = tr.querySelector('[data-bc="h"]');
+      if(!cel) return;
+      if(isNaN(v) || isNaN(m) || v <= 0 || m <= 0){ cel.textContent = "—"; return; }
+      var h = (v * m) / 60;
+      total += h;
+      cel.textContent = h.toLocaleString("pt-BR", {minimumFractionDigits:1, maximumFractionDigits:1}) + " h";
+    });
+    totalBC.textContent = total > 0
+      ? total.toLocaleString("pt-BR", {minimumFractionDigits:1, maximumFractionDigits:1}) + " h/mês"
+      : "—";
+  }
+  calcular();
+
+  /* ------------------------------------------------------- textareas crescem */
+  function ajustar(t){ t.style.height = "auto"; t.style.height = (t.scrollHeight + 2) + "px"; }
+  var areas = form.querySelectorAll("textarea");
+  areas.forEach(function(t){ ajustar(t); t.addEventListener("input", function(){ ajustar(t); }); });
+  window.addEventListener("beforeprint", function(){
+    areas.forEach(ajustar);
+    document.querySelectorAll("details").forEach(function(d){ d.open = false; });
+  });
+
+  /* --------------------------------------------------------------- cronômetro */
+  var BLOCOS = [
+    ["1 · Abertura e o que chegou",      10],
+    ["2 · Escritura de compra e venda",  35],
+    ["3 · Atas e transcrição",           55],
+    ["4 · Comunicações e remessa",       70],
+    ["5 · Os números (inegociável)",     90],
+    ["6 · Pendências e verificações",   105],
+    ["7 · Ordem das entregas",          120]
+  ];
+  var relogio = document.getElementById("relogio");
+  var agora   = document.getElementById("agora");
+  var btnCrono = document.getElementById("btn-crono");
+  var inicio = null, tique = null;
+
+  try { var g = localStorage.getItem(CRONO); if(g) inicio = parseInt(g, 10); } catch(e){}
+
+  function pinta(){
+    if(!inicio){ return; }
+    var seg = Math.floor((Date.now() - inicio) / 1000);
+    var m = Math.floor(seg / 60), s = seg % 60;
+    relogio.textContent = (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+    var nome = "encerrado";
+    for(var i = 0; i < BLOCOS.length; i++){
+      if(m < BLOCOS[i][1]){ nome = BLOCOS[i][0]; break; }
+    }
+    agora.innerHTML = "bloco previsto: <b>" + nome + "</b>";
+  }
+  function roda(){ if(tique) clearInterval(tique); tique = setInterval(pinta, 1000); pinta(); }
+  if(inicio){ btnCrono.textContent = "⟲ Reiniciar"; roda(); }
+
+  btnCrono.addEventListener("click", function(){
+    if(inicio && !confirm("Reiniciar o cronômetro do zero?")) return;
+    inicio = Date.now();
+    try { localStorage.setItem(CRONO, String(inicio)); } catch(e){}
+    btnCrono.textContent = "⟲ Reiniciar";
+    roda();
+  });
+
+  /* ------------------------------------------------------------ copiar resumo */
+  function textoDe(el){ return (el.textContent || "").replace(/\s+/g, " ").trim(); }
+
+  function tituloDe(el){
+    var c = el.cloneNode(true);
+    c.querySelectorAll(".dica").forEach(function(d){ d.remove(); });
+    return textoDe(c).replace(/^›\s*/, "").replace(/^\d+\.\s*/, "");
+  }
+
+  function rotuloGrupo(w){
+    var p = w.previousElementSibling, n = 0;
+    while(p && n < 3){
+      if(p.classList.contains("sub")) return textoDe(p);
+      p = p.previousElementSibling; n++;
+    }
+    return "";
+  }
+
+  function valorDe(c){
+    if(c.type === "checkbox") return c.checked ? "sim" : "";
+    if(c.type === "radio")    return c.checked ? c.value : "";
+    return (c.value || "").trim();
+  }
+
+  function rotuloCelula(tr, celula){
+    var tabela = tr.closest("table");
+    var cab = tabela ? tabela.querySelector("tr:first-child") : null;
+    var idx = Array.prototype.indexOf.call(tr.cells, celula);
+    if(cab && cab.cells[idx]){
+      var c = cab.cells[idx].cloneNode(true);
+      c.querySelectorAll(".dica").forEach(function(d){ d.remove(); });
+      return textoDe(c);
+    }
+    return "sim";
+  }
+
+  function montarResumo(){
+    var out = ["# Diagnóstico final — escrituras, atas e fechamento — Cartório Bandeira (Canaã dos Carajás/PA)", ""];
+
+    form.querySelectorAll("section").forEach(function(sec){
+      var h = sec.querySelector("h2");
+      var linhas = [];
+
+      sec.querySelectorAll(".q").forEach(function(q){
+        var titulo = q.querySelector(".pergunta");
+        var bloco = [];
+
+        q.querySelectorAll("tr").forEach(function(tr){
+          var cs = tr.querySelectorAll("input, textarea, select");
+          if(!cs.length) return;
+          var vals = [];
+          cs.forEach(function(c){
+            var v = valorDe(c);
+            if(!v) return;
+            if(c.type === "checkbox"){ vals.push(rotuloCelula(tr, c.closest("td"))); }
+            else { vals.push(v); }
+          });
+          // horas calculadas entram no resumo
+          var ch = tr.querySelector('[data-bc="h"]');
+          if(ch && ch.textContent !== "—") vals.push("= " + ch.textContent);
+          if(!vals.length) return;
+          var rot = tr.querySelector("td.rotulo");
+          bloco.push("- " + (rot ? textoDe(rot) + ": " : "") + vals.join(" | "));
+        });
+
+        q.querySelectorAll(".campo, .opcoes, .outro").forEach(function(w){
+          var grupo = w.classList.contains("campo") ? "" : rotuloGrupo(w);
+          w.querySelectorAll("input, textarea, select").forEach(function(c){
+            var v = valorDe(c);
+            if(!v) return;
+            var lab = c.closest("label");
+            if(c.type === "checkbox" || c.type === "radio"){
+              bloco.push("- " + (grupo ? grupo + ": " : "") + (lab ? textoDe(lab) : c.name));
+            } else {
+              var l = w.querySelector("label");
+              var rot = l ? textoDe(l) : grupo;
+              bloco.push("- " + (rot ? rot + ": " : "") + v);
+            }
+          });
+        });
+
+        q.querySelectorAll(":scope > textarea, :scope > input").forEach(function(c){
+          var v = valorDe(c);
+          if(!v) return;
+          bloco.push("- " + v);
+        });
+        q.querySelectorAll(".check input").forEach(function(c){
+          if(!c.checked) return;
+          var lab = c.closest("label");
+          var t = "- [x] " + (lab ? textoDe(lab) : c.name);
+          if(bloco.indexOf(t) === -1) bloco.push(t);
+        });
+
+        if(bloco.length){
+          if(titulo) linhas.push("**" + tituloDe(titulo) + "**");
+          linhas = linhas.concat(bloco, "");
+        }
+      });
+
+      if(linhas.length && h){
+        out.push("## " + textoDe(h).replace(/\s*(\d+\s*min|no fechamento)$/, "").trim(), "");
+        out = out.concat(linhas);
+      }
+    });
+
+    if(totalBC && totalBC.textContent !== "—"){
+      out.push("", "**TOTAL DE HORAS/MÊS — NOTAS: " + totalBC.textContent + "**");
+    }
+    out.push("", "_Gerado pelo formulário de condução — Maestros do Direito._");
+    return out.join("\n");
+  }
+
+  document.getElementById("btn-copiar").addEventListener("click", function(){
+    var txt = montarResumo();
+    function feito(){ status.textContent = "Resumo copiado — cole na mensagem para o grupo."; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(feito, function(){ manual(txt); });
+    } else { manual(txt); }
+  });
+
+  function manual(txt){
+    var t = document.createElement("textarea");
+    t.value = txt;
+    t.style.position = "fixed"; t.style.top = "10%"; t.style.left = "5%";
+    t.style.width = "90%"; t.style.height = "70%"; t.style.zIndex = "99";
+    document.body.appendChild(t);
+    t.select();
+    try { document.execCommand("copy"); status.textContent = "Resumo copiado."; }
+    catch(e){ status.textContent = "Selecione o texto da caixa e copie."; }
+    setTimeout(function(){ t.remove(); }, 400);
+  }
+
+  /* ------------------------------------------------------------------ botões */
+  document.getElementById("btn-pdf").addEventListener("click", function(){
+    areas.forEach(ajustar);
+    window.print();
+  });
+
+  document.getElementById("btn-limpar").addEventListener("click", function(){
+    if(!confirm("Apagar tudo o que foi preenchido neste formulário?")) return;
+    try { localStorage.removeItem(CHAVE); localStorage.removeItem(CRONO); } catch(e){}
+    campos.forEach(function(c){
+      if(c.type === "checkbox" || c.type === "radio"){ c.checked = false; }
+      else if(PREENCHIDOS.indexOf(c.name) === -1){ c.value = ""; }
+    });
+    areas.forEach(ajustar);
+    contarEssenciais();
+    calcular();
+    status.textContent = "Formulário limpo.";
+  });
+})();
+</script>
+</body>
+</html>
