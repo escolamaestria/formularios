@@ -176,11 +176,12 @@
 
 <div class="aviso bom nao-imprimir">
   <strong>Chegou material — e a pauta muda um pouco</strong>
-  Em 17/09 o cartório enviou a <b>lista das 380 possibilidades de representação</b>, e nós
-  levantamos o site por conta própria. Duas consequências: o bloco 2 ganha um quadro sobre a lista
-  (é o insumo do gerador), e a pergunta do site deixa de ser "tem agendamento?" — <b>tem, e também
-  pedido de serviço e cartão de assinatura online</b> — e passa a ser <b>"alguém lê o que chega por
-  ali?"</b>. <b>Continuam faltando as minutas e as nove observações.</b>
+  Na noite de 17/09 chegou quase tudo: <b>minutas antigas e reescritas, as nove observações, prints
+  do SIRC, a tabela de emolumentos 2026 e o contrato do Extradigital</b> — mais a lista das 380.
+  Já lemos tudo (<i>respostas/2026-09-17-leitura-do-material.md</i>) e três achados entram na pauta:
+  a <b>cláusula 5.4 do contrato</b> (bloco 6), a mensagem <b>"município não consta na lista do
+  IBGE"</b> nos prints do SIRC (bloco 6) e o fato de que os modelos reais são <b>~20, não 380</b>
+  (bloco 2). <b>Agradecer o envio na abertura.</b> Falta só o WhatsApp e os volumes.
 </div>
 
 <div class="aviso bom nao-imprimir">
@@ -324,6 +325,8 @@
         <tr><td class="rotulo">Confirma que o grupo 20 são <b>tipos de procuração</b>, e não poderes? <span class="dica">"procuração para venda de imóvel específico" é o modelo; os itens dos outros grupos são os poderes dentro dele</span></td><td><input type="text" name="l_niveis"></td></tr>
         <tr><td class="rotulo">E que o grupo 10 é <b>lista de órgãos</b> — parâmetro de "representação perante ___", não item de menu?</td><td><input type="text" name="l_orgaos"></td></tr>
         <tr><td class="rotulo">Quantos poderes entram numa procuração comum — e qual o máximo já usado?</td><td><input type="text" name="l_qtd"></td></tr>
+        <tr><td class="rotulo">Confirma que os <b>modelos reais são ~20</b> (os arquivos que vocês mandaram) e que os 380 são finalidades dentro deles?</td><td><input type="text" name="l_20"></td></tr>
+        <tr><td class="rotulo">Das 12 minutas que o senhor reescreveu, <b>alguma ficou de fora</b> de propósito?</td><td><input type="text" name="l_fora"></td></tr>
         <tr><td class="rotulo">Algum item da lista <b>não pode</b> ser oferecido em menu <span class="dica">fiança, confissão de dívida e causa própria pedem cautela</span></td><td><input type="text" name="l_cautela"></td></tr>
       </table>
     </div>
@@ -481,14 +484,17 @@
     <div class="rolagem">
       <table style="min-width:720px">
         <tr><th style="width:30%">Pergunta</th><th style="width:34%">Resposta</th><th>Próximo passo · quem · quando</th></tr>
+        <tr><td class="rotulo"><b>A cláusula 5.4 do contrato do Extradigital.</b> O contrato proíbe “desenvolver novos softwares com base nas informações extraídas dos SISTEMAS”. <b>Como o senhor lê isso?</b> <span class="dica">não é impeditivo automático — mas precisa de posição dele antes de construirmos. O contrato não prevê API; prevê <b>customização orçada</b></span></td><td><input type="text" name="t0_r"></td><td><input type="text" name="t0_p"></td></tr>
+        <tr><td class="rotulo">Vale pedir ao fornecedor, como <b>customização</b>, o campo de consulta na tela de orçamento e/ou a qualificação? <span class="dica">é o caminho previsto em contrato — e é pago</span></td><td><input type="text" name="t0b_r"></td><td><input type="text" name="t0b_p"></td></tr>
         <tr><td class="rotulo"><b>Extradigital tem API ou integração?</b> Quem falou com o fornecedor?</td><td><input type="text" name="t1_r"></td><td><input type="text" name="t1_p"></td></tr>
         <tr><td class="rotulo">O sistema <b>importa</b> dados estruturados, ou só exporta?</td><td><input type="text" name="t2_r"></td><td><input type="text" name="t2_p"></td></tr>
         <tr><td class="rotulo"><b>e-Notariado</b> permite extrair dados para o sistema?</td><td><input type="text" name="t3_r"></td><td><input type="text" name="t3_p"></td></tr>
         <tr><td class="rotulo"><b>Quadro societário</b> — Receita ou junta comercial: dá para consultar por CNPJ?</td><td><input type="text" name="t4_r"></td><td><input type="text" name="t4_p"></td></tr>
-        <tr><td class="rotulo">Por que os dados não chegam completos ao <b>SIRC</b></td><td><input type="text" name="t5_r"></td><td><input type="text" name="t5_p"></td></tr>
+        <tr><td class="rotulo"><b>SIRC — hipótese nova, a partir do print que vocês enviaram.</b> A tela acusa “<b>município não consta na lista do IBGE</b>”. Não é campo faltando: é o município chegando num formato que o SIRC não reconhece? <span class="dica">se for isso, a saída é normalizar o dado, não redigitar</span></td><td><input type="text" name="t5_r"></td><td><input type="text" name="t5_p"></td></tr>
+        <tr><td class="rotulo">O SIRC tem relatórios de <b>pendências, qualidade do preenchimento e envios fora do prazo</b>. Dá para extrair quantos registros ficam pendentes por mês? <span class="dica">é o número do retrabalho, medido em vez de estimado</span></td><td><input type="text" name="t5b_r"></td><td><input type="text" name="t5b_p"></td></tr>
         <tr><td class="rotulo"><b>Site — já respondido por nós:</b> tem <b>agendamento, pedido de serviço e cartão de assinatura</b> online (Acsiv). Perguntar: <b>alguém lê o que chega por ali?</b></td><td><input type="text" name="t6_r"></td><td><input type="text" name="t6_p"></td></tr>
         <tr><td class="rotulo">Dá para <b>configurar os campos</b> do formulário de "Pedido" do site? <span class="dica">se der, a qualificação nasce no canal que eles já pagam</span></td><td><input type="text" name="t8_r"></td><td><input type="text" name="t8_p"></td></tr>
-        <tr><td class="rotulo">A <b>tabela de emolumentos 2026</b> publicada no site traz os valores por faixa? <span class="dica">resolveria a pendência do gerador de orçamento</span></td><td><input type="text" name="t9_r"></td><td><input type="text" name="t9_p"></td></tr>
+        <tr><td class="rotulo">A <b>tabela de emolumentos 2026</b> que vocês enviaram é escaneada e o texto sai com erro de leitura. Existe versão em planilha ou no sistema? <span class="dica">cálculo de emolumento tem que ser auditável — não dá para depender de OCR</span></td><td><input type="text" name="t9_r"></td><td><input type="text" name="t9_p"></td></tr>
         <tr><td class="rotulo"><b>QR Code PIX</b> com valor preenchido — o banco foi consultado?</td><td><input type="text" name="t7_r"></td><td><input type="text" name="t7_p"></td></tr>
       </table>
     </div>
