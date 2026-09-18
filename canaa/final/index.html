@@ -175,6 +175,15 @@
 </div>
 
 <div class="aviso bom nao-imprimir">
+  <strong>Chegou material — e a pauta muda um pouco</strong>
+  Em 17/09 o cartório enviou a <b>lista das 380 possibilidades de representação</b>, e nós
+  levantamos o site por conta própria. Duas consequências: o bloco 2 ganha um quadro sobre a lista
+  (é o insumo do gerador), e a pergunta do site deixa de ser "tem agendamento?" — <b>tem, e também
+  pedido de serviço e cartão de assinatura online</b> — e passa a ser <b>"alguém lê o que chega por
+  ali?"</b>. <b>Continuam faltando as minutas e as nove observações.</b>
+</div>
+
+<div class="aviso bom nao-imprimir">
   <strong>O que já sabemos e não precisa ser perguntado de novo</strong>
   A estrutura da minuta se repete em todos os atos: <b>qualificação digitada, concordância ajustada à
   mão e montagem por copiar-e-colar</b>. Em escrituras e atas, procure só <b>o que é diferente</b> —
@@ -264,6 +273,8 @@
             <td class="centro"><input type="checkbox" name="m4"></td><td><input type="text" name="m4_q" value="Fabiana"></td><td><input type="text" name="m4_d"></td></tr>
         <tr><td class="rotulo">Checklist de pendências preenchido <span class="dica">enviamos com o resumo</span></td>
             <td class="centro"><input type="checkbox" name="m5"></td><td><input type="text" name="m5_q" value="Kélcio"></td><td><input type="text" name="m5_d"></td></tr>
+        <tr><td class="rotulo"><b>Lista das 380 possibilidades de representação</b> <span class="dica">chegou em 17/09 — agradecer e usar no bloco 2</span></td>
+            <td class="centro"><input type="checkbox" name="m6" checked></td><td><input type="text" name="m6_q" value="Kélcio"></td><td><input type="text" name="m6_d" value="recebida 17/09"></td></tr>
       </table>
     </div>
     <div class="linha-campos" style="margin-top:12px">
@@ -300,6 +311,24 @@
         <tr><td class="rotulo"><b>Procuração em causa própria</b>: confirma que trava sem a qualificação do cônjuge? O que mais é obrigatório?</td><td><input type="text" name="ec_causa"></td></tr>
       </table>
     </div>
+  <div class="q">
+    <p class="pergunta"><span class="num">›</span> A lista das 380 — o que perguntar agora que ela chegou
+      <span class="dica">É o insumo do gerador. A leitura que levamos: <b>não são 380 modelos</b> —
+      a lista mistura três níveis (tipo de procuração, poder específico e entidade), e 6 em cada 10
+      itens seguem oito padrões de redação. Confirmar isso com ele vale mais que percorrer a lista.</span></p>
+    <div class="rolagem">
+      <table>
+        <tr><th style="width:52%">Pergunta</th><th>Resposta</th></tr>
+        <tr><td class="rotulo">Dos 380, <b>quais vocês realmente fazem</b>? <span class="dica">o levantamento do último mês ou dois</span></td><td><input type="text" name="l_faz"></td></tr>
+        <tr><td class="rotulo">Quais grupos concentram o volume <span class="dica">a lista já sugere: imóveis (50), bancos (32), veículos (28), empresas (26)</span></td><td><input type="text" name="l_grupos"></td></tr>
+        <tr><td class="rotulo">Confirma que o grupo 20 são <b>tipos de procuração</b>, e não poderes? <span class="dica">"procuração para venda de imóvel específico" é o modelo; os itens dos outros grupos são os poderes dentro dele</span></td><td><input type="text" name="l_niveis"></td></tr>
+        <tr><td class="rotulo">E que o grupo 10 é <b>lista de órgãos</b> — parâmetro de "representação perante ___", não item de menu?</td><td><input type="text" name="l_orgaos"></td></tr>
+        <tr><td class="rotulo">Quantos poderes entram numa procuração comum — e qual o máximo já usado?</td><td><input type="text" name="l_qtd"></td></tr>
+        <tr><td class="rotulo">Algum item da lista <b>não pode</b> ser oferecido em menu <span class="dica">fiança, confissão de dívida e causa própria pedem cautela</span></td><td><input type="text" name="l_cautela"></td></tr>
+      </table>
+    </div>
+  </div>
+
     <div class="aviso" style="margin:14px 0 0">
       <strong>O que estamos procurando aqui</strong>
       Se a escritura for <b>a procuração com mais campos e mais documentos</b>, ela entra no mesmo
@@ -457,7 +486,9 @@
         <tr><td class="rotulo"><b>e-Notariado</b> permite extrair dados para o sistema?</td><td><input type="text" name="t3_r"></td><td><input type="text" name="t3_p"></td></tr>
         <tr><td class="rotulo"><b>Quadro societário</b> — Receita ou junta comercial: dá para consultar por CNPJ?</td><td><input type="text" name="t4_r"></td><td><input type="text" name="t4_p"></td></tr>
         <tr><td class="rotulo">Por que os dados não chegam completos ao <b>SIRC</b></td><td><input type="text" name="t5_r"></td><td><input type="text" name="t5_p"></td></tr>
-        <tr><td class="rotulo"><b>Site</b>: tem agendamento? E agenda de casamentos?</td><td><input type="text" name="t6_r"></td><td><input type="text" name="t6_p"></td></tr>
+        <tr><td class="rotulo"><b>Site — já respondido por nós:</b> tem <b>agendamento, pedido de serviço e cartão de assinatura</b> online (Acsiv). Perguntar: <b>alguém lê o que chega por ali?</b></td><td><input type="text" name="t6_r"></td><td><input type="text" name="t6_p"></td></tr>
+        <tr><td class="rotulo">Dá para <b>configurar os campos</b> do formulário de "Pedido" do site? <span class="dica">se der, a qualificação nasce no canal que eles já pagam</span></td><td><input type="text" name="t8_r"></td><td><input type="text" name="t8_p"></td></tr>
+        <tr><td class="rotulo">A <b>tabela de emolumentos 2026</b> publicada no site traz os valores por faixa? <span class="dica">resolveria a pendência do gerador de orçamento</span></td><td><input type="text" name="t9_r"></td><td><input type="text" name="t9_p"></td></tr>
         <tr><td class="rotulo"><b>QR Code PIX</b> com valor preenchido — o banco foi consultado?</td><td><input type="text" name="t7_r"></td><td><input type="text" name="t7_p"></td></tr>
       </table>
     </div>
