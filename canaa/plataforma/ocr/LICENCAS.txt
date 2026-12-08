@@ -1,0 +1,7 @@
+Bibliotecas de terceiros usadas para ler documentos no próprio navegador (o documento não é enviado a lugar nenhum).
+Arquivos copiados sem alteração dos pacotes oficiais do npm; as licenças estão na pasta licencas/ e em pdf-wasm/.
+
+tesseract.js 7.0.0 · Apache-2.0
+tesseract.js-core 7.0.0 · Apache-2.0
+@tesseract.js-data/por 1.0.0 · MIT (pacote) · Apache-2.0 (dados do Tesseract)
+pdfjs-dist 6.5.438 · Apache-2.0
